@@ -58,6 +58,27 @@ Other scripts:
 | `npm run dev` | UI only in a normal browser at <http://localhost:1420> (data stays in `localStorage`, Drive disabled). Useful for layout work |
 | `npm run icons` | Regenerates `src-tauri/icons/*` from `app-icon.png` (square crop of `assets/logo.png`) |
 
+## Install (Start Menu + taskbar)
+
+1. Build the release installers:
+
+   ```powershell
+   cd desktop
+   npm run app:build
+   ```
+
+2. Run the NSIS installer (no admin — installs for the current user):
+
+   ```powershell
+   .\src-tauri\target\release\bundle\nsis\Vector Brain_0.1.0_x64-setup.exe
+   ```
+
+   Or silent: `.\src-tauri\target\release\bundle\nsis\Vector Brain_0.1.0_x64-setup.exe /S`
+
+3. Open **Start**, search **Vector Brain**, and launch it. The Start Menu shortcut lives under the **Vector** folder and uses the app icon.
+
+4. To pin to the taskbar: right-click the Start Menu entry (or the running taskbar button) → **Pin to taskbar**. Pin from the Start Menu shortcut so Windows keeps the icon across updates.
+
 ## First run
 
 1. **Settings → Sign in with Google.**
