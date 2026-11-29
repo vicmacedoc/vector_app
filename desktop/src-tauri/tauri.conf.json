@@ -44,6 +44,9 @@
   "bundle": {
     "active": true,
     "targets": ["nsis", "msi"],
+    "category": "Productivity",
+    "shortDescription": "Vector Brain for desktop",
+    "longDescription": "Memory, Model, Motion, Supermarket, and Inbox — synced with your phone through Google Drive.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -52,7 +55,11 @@
       "icons/icon.ico"
     ],
     "windows": {
-      "nsis": { "installMode": "currentUser" }
+      "nsis": {
+        "installMode": "currentUser",
+        "startMenuFolder": "Vector",
+        "installerIcon": "icons/icon.ico"
+      }
     }
   }
 }

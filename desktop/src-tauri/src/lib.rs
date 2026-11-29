@@ -28,8 +28,31 @@ fn open_capture(app: AppHandle) {
     show_capture(&app);
 }
 
+/// Must match `identifier` in tauri.conf.json — NSIS stamps the same AUMID on the
+/// Start Menu shortcut so pins and the running window stay one taskbar identity.
+const APP_USER_MODEL_ID: &str = "com.vm.vector.desktop";
+
+#[cfg(windows)]
+fn set_app_user_model_id() {
+    use windows::core::PCWSTR;
+    use windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID;
+    let wide: Vec<u16> = APP_USER_MODEL_ID
+        .encode_utf16()
+        .chain(std::iter::once(0))
+        .collect();
+    unsafe {
+        let _ = SetCurrentProcessExplicitAppUserModelID(PCWSTR(wide.as_ptr()));
+    }
+}
+
+#[cfg(not(windows))]
+fn set_app_user_model_id() {}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Before any window / taskbar button is created.
+    set_app_user_model_id();
+
     let capture_shortcut = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Space);
 
     tauri::Builder::default()
